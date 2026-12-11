@@ -2454,7 +2454,7 @@ const projectCoverClip=$('#projectTribunaWrapped .project-cover-video'), project
 const projectClip=$('#lbVideo'), projectImage=$('#lbImg'), projectBackdrop=$('#lbBackdrop');
 let coverInView=typeof IntersectionObserver!=='function';
 function syncProjectCoverVideo(){
-  const show=coverInView&&!document.hidden&&!projectCoverCard.hidden&&projectCoverCard.classList.contains('is-active')&&!lightbox.classList.contains('open');
+  const show=coverInView&&!document.hidden&&!projectCoverCard.hidden&&!lightbox.classList.contains('open');
   if(!show){projectCoverClip.pause();return;}
   if(!projectCoverClip.getAttribute('src'))projectCoverClip.src=projectCoverClip.dataset.src;
   projectCoverClip.muted=true;
@@ -2464,7 +2464,7 @@ projectCoverClip.addEventListener('playing',()=>projectCoverClip.classList.add('
 projectCoverClip.addEventListener('error',()=>projectCoverClip.classList.remove('is-playing'));
 if('IntersectionObserver' in window){
   const coverObserver=new IntersectionObserver(([entry])=>{coverInView=entry.isIntersecting;syncProjectCoverVideo()},{threshold:.08});
-  coverObserver.observe(projectCoverCard);
+  coverObserver.observe(workShell);
 }
 document.addEventListener('visibilitychange',()=>{
   syncProjectCoverVideo();
