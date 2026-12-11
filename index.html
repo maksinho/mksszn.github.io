@@ -1203,7 +1203,7 @@ html:not(.mksszn-app-ready) .project.is-edge {visibility:visible!important}
   to{opacity:1;transform:translate3d(0,0,0)}
 }
 @keyframes mobile-cover-enter{
-  from{opacity:.72;transform:translate3d(0,13px,0) scale(.985);filter:blur(2px)}
+  from{opacity:1;transform:translate3d(0,13px,0) scale(.985);filter:blur(2px)}
   to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
 }
 @keyframes mobile-caption-enter{
@@ -1683,6 +1683,15 @@ html:not(.mksszn-app-ready) .project.is-edge {visibility:visible!important}
   }
 }
 </style><style>
+/* Keep artwork above the site's fixed grain and keep the backing opaque. */
+#workCarousel{z-index:31}
+#workCarousel .project-cover{background-color:#151216!important}
+#workCarousel .project-cover img{opacity:1!important}
+@media(min-width:851px){
+  #workCarousel .project,#workCarousel .project:not(.is-active){transition-property:transform,visibility}
+}
+#workCarousel .project:not(.is-active) .project-cover-video{filter:grayscale(50%)}
+#workCarousel .project.is-active .project-cover-video{filter:none}
 /* Inline MP4 artwork uses the same dimensions and transition as static projects. */
 .project-cover-motion .project-cover-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:1;opacity:0;display:block}
 .project-cover-motion .project-cover-video.is-playing{opacity:1}
